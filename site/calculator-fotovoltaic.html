@@ -217,6 +217,7 @@
         <div class="form-group"><label>Telefon</label><input type="tel" id="l-phone" placeholder="07XX XXX XXX"></div>
       </div>
       <div class="form-group"><label>Localitate</label><input type="text" id="l-loc" placeholder="Timișoara, Dumbrăvița, Giroc..."></div>
+      <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Nu completa acest câmp <input type="text" id="l-website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="form-group form-consent">
         <label class="chk" style="font-size:13px;font-weight:400"><input type="checkbox" id="l-consent"> <span>Sunt de acord cu prelucrarea datelor mele conform <a href="politica-de-confidentialitate.html" target="_blank" rel="noopener" style="color:var(--orange)">Politicii de confidențialitate</a>.</span></label>
       </div>
@@ -373,6 +374,7 @@ function calc(){
 async function sendLead(){
   const name=$('l-name').value.trim(), phone=$('l-phone').value.trim();
   if(!name||!phone){alert('Completați numele și telefonul.');return;}
+  if($('l-website').value){ $('l-ok').style.display='block'; return; }
   if(!$('l-consent').checked){alert('Trebuie să fii de acord cu prelucrarea datelor pentru a trimite formularul.');return;}
   const btn=$('l-btn'); btn.disabled=true; btn.textContent='Se trimite...';
   const L=last;
@@ -383,7 +385,7 @@ async function sendLead(){
     '\n- Economie: '+L.save+' lei/an\n- Localitate: '+($('l-loc').value.trim()||'-');
   try{
     const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({access_key:'99f18de4-05e8-460c-b213-b780659f9429',subject:'Cerere ofertă — Calculator fotovoltaic',name,phone,'Tip lucrare':'Sistem fotovoltaic / baterie (calculator)',message:msg})});
+      body:JSON.stringify({access_key:'99f18de4-05e8-460c-b213-b780659f9429',subject:'Cerere ofertă — Calculator fotovoltaic',botcheck:'',name,phone,'Tip lucrare':'Sistem fotovoltaic / baterie (calculator)',message:msg})});
     const d=await res.json();
     if(d.success){ $('l-ok').style.display='block'; btn.textContent='Trimis ✓'; ['l-name','l-phone','l-loc'].forEach(i=>$(i).value=''); $('l-consent').checked=false; return; }
     alert('Eroare la trimitere. Sunați-ne la 0721 385 784.');

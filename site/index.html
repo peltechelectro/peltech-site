@@ -267,6 +267,9 @@
         <label>Mesaj</label>
         <textarea id="f-msg" placeholder="Descrie pe scurt proiectul tău..."></textarea>
       </div>
+      <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label>Nu completa acest câmp <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
       <div class="form-group form-consent">
         <label style="display:flex;align-items:flex-start;gap:.5rem;font-weight:400;cursor:pointer">
           <input type="checkbox" id="f-consent" style="margin-top:.2rem">
@@ -326,17 +329,21 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ElectricalContractor",
+      "@type": "Electrician",
       "@id": "https://peltech.ro/#business",
-      "name": "PELTECH Electro Research SRL",
-      "alternateName": "PELTECH",
+      "name": "PELTECH",
+      "legalName": "PELTECH ELECTRO RESEARCH S.R.L.",
+      "alternateName": "PELTECH Electro Research",
       "description": "Instalații electrice rezidențiale și comerciale, sisteme fotovoltaice, tablouri electrice și iluminat LED în Timișoara.",
       "url": "https://peltech.ro",
       "telephone": "+40721385784",
       "email": "office@peltech.ro",
       "taxID": "46995388",
       "priceRange": "$$",
-      "areaServed": {"@type": "City", "name": "Timișoara"},
+      "areaServed": [
+        {"@type": "City", "name": "Timișoara"},
+        {"@type": "AdministrativeArea", "name": "Județul Timiș"}
+      ],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Timișoara",

@@ -68,6 +68,8 @@ async function sendForm(){
   const name=document.getElementById('f-name').value.trim();
   const phone=document.getElementById('f-phone').value.trim();
   if(!name||!phone){alert('Completați cel puțin numele și telefonul.');return;}
+  const hp=document.getElementById('f-website');
+  if(hp&&hp.value){document.getElementById('form-success').style.display='block';return;}
   if(!document.getElementById('f-consent').checked){alert('Trebuie să fii de acord cu prelucrarea datelor pentru a trimite formularul.');return;}
   const btn=document.querySelector('.contact-form .btn-primary');
   btn.disabled=true;btn.textContent='Se trimite...';
@@ -78,6 +80,7 @@ async function sendForm(){
       body:JSON.stringify({
         access_key:'99f18de4-05e8-460c-b213-b780659f9429',
         subject:'Cerere ofertă nouă — PELTECH',
+        botcheck:'',
         name,
         phone:phone,
         email:document.getElementById('f-email').value.trim()||'(necompletat)',
