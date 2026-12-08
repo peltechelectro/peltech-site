@@ -71,12 +71,16 @@
     </div>
     <div class="hero-stats">
       <div>
-        <div class="hero-stat-num" data-target="3" data-suffix="+">0+</div>
+        <div class="hero-stat-num" data-target="5" data-suffix="+">0+</div>
         <div class="hero-stat-label">Ani experiență</div>
       </div>
       <div>
-        <div class="hero-stat-num" data-target="50" data-suffix="+">0+</div>
+        <div class="hero-stat-num" data-target="100" data-suffix="+">0+</div>
         <div class="hero-stat-label">Proiecte finalizate</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-target="500" data-suffix=" kW">0 kW</div>
+        <div class="hero-stat-label">Fotovoltaic instalat</div>
       </div>
       <div>
         <div class="hero-stat-num" data-target="100" data-suffix="%">0%</div>
@@ -130,6 +134,38 @@
       <div class="service-name">Mentenanță & service</div>
       <p class="service-desc">Revizie, depanare și modernizare instalații existente. Intervenție rapidă și soluții durabile.</p>
       <a href="servicii/mentenanta-service.html" style="display:inline-block;margin-top:1.25rem;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);text-decoration:none;">Detalii →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MINI CALCULATOR PV -->
+<section id="calcul-pv" class="fade-in-section">
+  <div class="mc-wrap">
+    <div class="mc-intro">
+      <div class="section-eyebrow">Calcul rapid</div>
+      <h2 class="section-title">Cât îți<br>trebuie?</h2>
+      <p>Mută cursorul la consumul tău lunar și vezi pe loc ce sistem fotovoltaic ți se potrivește, cât produce și cât economisești. Estimare orientativă pentru zona Timiș.</p>
+      <a href="calculator-fotovoltaic.html" id="mc-full" class="btn-outline">Calcul detaliat cu baterie →</a>
+    </div>
+    <div class="mc-card">
+      <div class="mc-row">
+        <label for="mc-kwh">Consum lunar</label>
+        <div class="mc-val"><span id="mc-kwh-v">400</span> kWh <small>≈ <span id="mc-bill">520</span> lei/lună</small></div>
+      </div>
+      <input type="range" id="mc-kwh" min="100" max="2000" step="10" value="400" aria-label="Consum lunar în kWh">
+      <div class="mc-toggle" role="group" aria-label="Racordare">
+        <button type="button" class="on" data-phase="mono">Monofazat</button>
+        <button type="button" data-phase="tri">Trifazat</button>
+      </div>
+      <div class="mc-results">
+        <div><div class="mc-num" id="mc-kwp">—</div><div class="mc-lbl">Putere recomandată</div></div>
+        <div><div class="mc-num" id="mc-pan">—</div><div class="mc-lbl">Panouri 450 W</div></div>
+        <div><div class="mc-num" id="mc-prod">—</div><div class="mc-lbl">Producție / an</div></div>
+        <div><div class="mc-num" id="mc-save">—</div><div class="mc-lbl">Economie / an</div></div>
+      </div>
+      <div class="mc-cost">Cost estimat montat: <strong id="mc-cost">—</strong></div>
+      <div class="mc-warn" id="mc-warn"></div>
+      <button type="button" class="btn-primary" id="mc-cta" style="width:100%">Vreau ofertă pentru acest sistem →</button>
     </div>
   </div>
 </section>
@@ -207,6 +243,26 @@
   </div>
 </section>
 
+<!-- ZONA DESERVITA -->
+<section id="zona" class="fade-in-section">
+  <div class="zona-grid">
+    <div class="zona-text">
+      <div class="section-eyebrow">Unde lucrăm</div>
+      <h2 class="section-title">Zonă<br>deservită</h2>
+      <p>Lucrăm în județele <strong>Timiș</strong>, <strong>Arad</strong> și <strong>Caraș-Severin</strong>, cu baza în Timișoara. Atinge un oraș ca să vezi la ce distanță e.</p>
+      <div class="zona-legend">
+        <button type="button" class="zl on" data-j="all">Toate</button>
+        <button type="button" class="zl" data-j="TM"><i style="background:#F7931E"></i>Timiș</button>
+        <button type="button" class="zl" data-j="AR"><i style="background:#f2f0eb"></i>Arad</button>
+        <button type="button" class="zl" data-j="CS"><i style="background:#9a9a9a"></i>Caraș-Severin</button>
+      </div>
+      <div class="zona-info" id="zona-info">Timișoara — baza noastră</div>
+      <a href="#contact" class="btn-primary">Cere ofertă în zona ta</a>
+    </div>
+    <div class="zona-map"><svg id="zona-svg" viewBox="0 0 600 640" role="img" aria-label="Hartă zonă deservită: Timiș, Arad, Caraș-Severin"></svg></div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="fade-in-section">
   <div class="contact-grid">
@@ -238,46 +294,66 @@
         </div>
       </div>
     </div>
-    <div class="contact-form">
-      <div class="form-group">
-        <label>Nume complet</label>
-        <input type="text" id="f-name" placeholder="Ion Popescu">
+    <div class="contact-form wiz" id="wiz">
+      <div class="wiz-progress"><div class="wiz-bar" id="wiz-bar"></div></div>
+      <div class="wiz-steps-lbl"><span class="on">1. Lucrare</span><span>2. Detalii</span><span>3. Contact</span></div>
+
+      <div class="wiz-step on" data-step="1">
+        <div class="wiz-q">Ce tip de lucrare ai?</div>
+        <input type="hidden" id="f-type" value="">
+        <div class="wiz-tiles">
+          <button type="button" class="wiz-tile" data-v="Instalație electrică rezidențială"><span>🏠</span>Casă / apartament</button>
+          <button type="button" class="wiz-tile" data-v="Instalație electrică comercială"><span>🏢</span>Spațiu comercial</button>
+          <button type="button" class="wiz-tile" data-v="Sistem fotovoltaic"><span>☀️</span>Fotovoltaic / baterie</button>
+          <button type="button" class="wiz-tile" data-v="Tablou electric"><span>🔌</span>Tablou electric</button>
+          <button type="button" class="wiz-tile" data-v="Iluminat LED"><span>💡</span>Iluminat LED</button>
+          <button type="button" class="wiz-tile" data-v="Altele"><span>🔧</span>Altceva</button>
+        </div>
       </div>
-      <div class="form-group">
-        <label>Telefon</label>
-        <input type="tel" id="f-phone" placeholder="07XX XXX XXX">
+
+      <div class="wiz-step" data-step="2">
+        <div class="wiz-q" id="wiz-q2">Spune-ne câteva detalii</div>
+        <div class="form-group">
+          <label for="f-size" id="f-size-lbl">Suprafață aproximativă (m²)</label>
+          <input type="text" id="f-size" inputmode="numeric" placeholder="ex. 120">
+        </div>
+        <div class="form-group">
+          <label for="f-loc">Localitate</label>
+          <input type="text" id="f-loc" placeholder="ex. Timișoara">
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Mesaj (opțional)</label>
+          <textarea id="f-msg" placeholder="Descrie pe scurt proiectul tău..."></textarea>
+        </div>
+        <div class="wiz-nav"><button type="button" class="btn-outline" data-go="1">← Înapoi</button><button type="button" class="btn-primary" data-go="3">Continuă →</button></div>
       </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="f-email" placeholder="email@exemplu.ro">
+
+      <div class="wiz-step" data-step="3">
+        <div class="wiz-q">Unde te contactăm?</div>
+        <div class="form-group">
+          <label for="f-name">Nume complet</label>
+          <input type="text" id="f-name" placeholder="Ion Popescu" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="f-phone">Telefon</label>
+          <input type="tel" id="f-phone" placeholder="07XX XXX XXX" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="f-email">Email (opțional)</label>
+          <input type="email" id="f-email" placeholder="email@exemplu.ro" autocomplete="email">
+        </div>
+        <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+          <label>Nu completa acest câmp <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="form-group form-consent">
+          <label style="display:flex;align-items:flex-start;gap:.5rem;font-weight:400;cursor:pointer">
+            <input type="checkbox" id="f-consent" style="margin-top:.2rem">
+            <span>Sunt de acord cu prelucrarea datelor mele conform <a href="politica-de-confidentialitate.html" target="_blank" rel="noopener" style="color:var(--orange)">Politicii de confidențialitate</a>.</span>
+          </label>
+        </div>
+        <div class="wiz-nav"><button type="button" class="btn-outline" data-go="2">← Înapoi</button><button type="button" class="btn-primary" id="f-send" onclick="sendForm()">Trimite cererea →</button></div>
       </div>
-      <div class="form-group">
-        <label>Tip lucrare</label>
-        <select id="f-type">
-          <option value="">Selectează...</option>
-          <option>Instalație electrică rezidențială</option>
-          <option>Instalație electrică comercială</option>
-          <option>Sistem fotovoltaic</option>
-          <option>Iluminat LED</option>
-          <option>Tablou electric</option>
-          <option>Altele</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Mesaj</label>
-        <textarea id="f-msg" placeholder="Descrie pe scurt proiectul tău..."></textarea>
-      </div>
-      <div class="hp-field" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-        <label>Nu completa acest câmp <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></label>
-      </div>
-      <div class="form-group form-consent">
-        <label style="display:flex;align-items:flex-start;gap:.5rem;font-weight:400;cursor:pointer">
-          <input type="checkbox" id="f-consent" style="margin-top:.2rem">
-          <span>Sunt de acord cu prelucrarea datelor mele conform <a href="politica-de-confidentialitate.html" target="_blank" rel="noopener" style="color:var(--orange)">Politicii de confidențialitate</a>.</span>
-        </label>
-      </div>
-      <button class="btn-primary" style="width:100%" onclick="sendForm()">Trimite mesajul →</button>
-      <div class="form-success" id="form-success">✓ Mesaj trimis! Vă vom contacta în cel mai scurt timp.</div>
+      <div class="form-success" id="form-success">✓ Cerere trimisă! Te contactăm în cel mai scurt timp.</div>
     </div>
   </div>
 </section>

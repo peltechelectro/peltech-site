@@ -392,6 +392,7 @@ async function sendLead(){
   }catch(e){ alert('Eroare la trimitere. Sunați-ne la 0721 385 784.'); }
   btn.disabled=false; btn.textContent='Vreau ofertă pentru acest sistem →';
 }
+(function(){const q=new URLSearchParams(location.search);const k=+q.get('kwh');if(k>=100&&k<=2000)$('c-kwh').value=k;const f=q.get('faza');if(f==='mono'||f==='tri')$('c-phase').value=f;})();
 calc();
 </script>
 </body>
