@@ -479,3 +479,34 @@ footer{
   .wiz-tile{padding:.9rem .75rem;font-size:14px}
   .wiz-q{font-size:22px}
 }
+
+/* ===== DESIGN FUNDAL: lumini calde + grid tip plan de instalatii ===== */
+:root{--bp:rgba(247,147,30,0.045)}
+#servicii{background:
+  radial-gradient(ellipse 50% 60% at 100% 0%,rgba(247,147,30,0.10),transparent 70%),
+  url(images/circuit-bg.svg) 0 0/600px 600px,
+  var(--dark)}
+#servicii .services-grid{background:rgba(247,147,30,0.12)}
+#servicii .service-card{background:rgba(26,26,26,0.82)}
+#calcul-pv{background:
+  radial-gradient(ellipse 45% 70% at 80% 50%,rgba(247,147,30,0.12),transparent 70%),
+  radial-gradient(ellipse 30% 40% at 0% 100%,rgba(247,147,30,0.06),transparent 70%),
+  var(--darker)}
+#pachete{background:
+  radial-gradient(ellipse 45% 60% at 0% 100%,rgba(247,147,30,0.09),transparent 70%),
+  url(images/circuit-bg.svg) -300px -200px/600px 600px,
+  var(--dark)}
+#pachete .services-grid{background:rgba(247,147,30,0.12)}
+#pachete .service-card{background:rgba(26,26,26,0.82)}
+#proiecte{background:
+  radial-gradient(ellipse 40% 50% at 0% 0%,rgba(247,147,30,0.09),transparent 70%),
+  var(--darker)}
+#despre{background:
+  radial-gradient(ellipse 45% 60% at 0% 50%,rgba(247,147,30,0.10),transparent 70%),
+  url(images/circuit-bg.svg) -150px -350px/600px 600px,
+  var(--dark)}
+#zona{background:
+  radial-gradient(ellipse 45% 60% at 75% 50%,rgba(247,147,30,0.10),transparent 70%),
+  url(images/circuit-bg.svg) 0 0/600px 600px,
+  var(--dark)}
+.mc-card,.contact-form{box-shadow:0 30px 80px -30px rgba(247,147,30,0.18)}

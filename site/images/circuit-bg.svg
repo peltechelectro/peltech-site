@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" opacity="0.11" fill="none" stroke="#F7931E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- trasee principale (bare / conductoare) -->
+  <path d="M0 60 H140 L170 90 H300"/>
+  <path d="M300 90 H360"/>
+  <path d="M420 90 H600"/>
+  <path d="M0 300 H90"/>
+  <path d="M150 300 H260 L290 270 H420 L450 300 H600"/>
+  <path d="M0 520 H200 L230 490 H330"/>
+  <path d="M390 490 H460 L490 520 H600"/>
+  <path d="M60 0 V40"/><path d="M60 80 V230 L90 260 V300"/>
+  <path d="M220 90 V180"/><path d="M220 230 V300"/>
+  <path d="M520 0 V60 L540 80 V90"/><path d="M520 90 V200"/><path d="M520 250 V300"/>
+  <path d="M330 300 V380"/><path d="M330 420 V490"/>
+  <path d="M120 300 V400 L150 430 V520"/>
+  <path d="M560 300 V420 L540 440 V520"/>
+  <path d="M60 520 V600"/><path d="M520 520 V600"/>
+  <path d="M400 0 V40 L380 60"/>
+
+  <!-- noduri / puncte de legatura -->
+  <g fill="#F7931E" stroke="none">
+    <circle cx="60" cy="60" r="3.5"/><circle cx="220" cy="90" r="3.5"/><circle cx="520" cy="90" r="3.5"/>
+    <circle cx="220" cy="300" r="3.5"/><circle cx="330" cy="300" r="3.5"/><circle cx="120" cy="300" r="3.5"/>
+    <circle cx="520" cy="300" r="3.5"/><circle cx="560" cy="300" r="3.5"/><circle cx="60" cy="520" r="3.5"/>
+    <circle cx="150" cy="520" r="3.5"/><circle cx="520" cy="520" r="3.5"/><circle cx="540" cy="520" r="3.5"/>
+    <circle cx="330" cy="490" r="3.5"/>
+  </g>
+  <g>
+    <circle cx="380" cy="60" r="5"/><circle cx="90" cy="300" r="0.1"/>
+  </g>
+
+  <!-- intrerupator automat (siguranta) pe bara de sus: 360-420 -->
+  <path d="M360 90 L375 90"/><circle cx="378" cy="90" r="3"/>
+  <path d="M381 89 L408 76"/><circle cx="410" cy="90" r="3"/><path d="M413 90 H420"/>
+  <rect x="384" y="70" width="18" height="6" rx="1"/>
+
+  <!-- rezistenta / sarcina pe stanga: 90-150 -->
+  <path d="M90 300 H98 L103 290 L111 310 L119 290 L127 310 L135 290 L143 310 L148 300 H150"/>
+
+  <!-- bec (lampa) pe ramura 220: 180-230 -->
+  <circle cx="220" cy="205" r="22"/>
+  <path d="M204 189 L236 221 M236 189 L204 221"/>
+
+  <!-- condensator pe ramura 520: 200-250 -->
+  <path d="M520 200 V220"/><path d="M502 220 H538"/><path d="M502 230 H538"/><path d="M520 230 V250"/>
+
+  <!-- priza / contact pe ramura 330: 380-420 -->
+  <path d="M330 380 V390"/><path d="M314 390 H346"/><path d="M314 390 A16 16 0 0 0 346 390"/>
+  <path d="M322 400 V408 M338 400 V408"/><path d="M330 410 V420"/>
+
+  <!-- intrerupator simplu pe bara de jos: 330-390 -->
+  <circle cx="336" cy="490" r="3"/><path d="M339 488 L380 472"/><circle cx="384" cy="490" r="3"/><path d="M387 490 H390"/>
+
+  <!-- impamantare pe ramura 60 sus -->
+  <path d="M60 40 V48"/><path d="M46 48 H74"/><path d="M51 55 H69"/><path d="M56 62 H64"/>
+  <path d="M60 80 V72"/>
+
+  <!-- motor / panou (M) pe 560 -->
+  <circle cx="560" cy="360" r="20"/>
+  <path d="M551 368 V352 L560 362 L569 352 V368"/>
+
+  <!-- panou fotovoltaic stilizat jos stanga -->
+  <rect x="160" y="545" width="70" height="40" rx="2"/>
+  <path d="M183 545 V585 M207 545 V585 M160 565 H230"/>
+  <path d="M195 545 V520"/>
+  <g fill="#F7931E" stroke="none"><circle cx="195" cy="520" r="3.5"/></g>
+
+  <!-- etichete tip schema -->
+  <g fill="#F7931E" stroke="none" font-family="monospace" font-size="11" letter-spacing="1">
+    <text x="386" y="64">Q1 C16</text>
+    <text x="250" y="200">H1</text>
+    <text x="545" y="228">C1</text>
+    <text x="96" y="285">R1</text>
+    <text x="352" y="404">X1</text>
+    <text x="588" y="364" text-anchor="end">M</text>
+    <text x="10" y="50">PE</text>
+    <text x="10" y="290">L1</text>
+    <text x="10" y="510">N</text>
+    <text x="238" y="598">PV1</text>
+  </g>
+</svg>
